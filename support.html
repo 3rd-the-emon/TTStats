@@ -1,23 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <title>Table Tennis Stats サポート</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卓球 試合記録＆分析｜Table Tennis Stats サポート</title>
+<style>
+:root { color-scheme:light dark; --accent:#1657a3; --line:#d9dfe6; --tint:#f2f6fa; }
+body { margin:0 auto; max-width:44rem; padding:2rem clamp(1rem,5vw,2.5rem); font:1rem/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif; overflow-wrap:anywhere; }
+h1,h2,h3,summary,dt { line-height:1.5; font-weight:700; }
+h1 { font-size:1.8rem; margin:.25rem 0; }
+h2 { font-size:1.35rem; margin:0 0 .7rem; }
+h3 { font-size:1.08rem; margin:1.3rem 0 .4rem; }
+a,header strong,h3 { color:var(--accent); }
+a { text-underline-offset:.2em; }
+nav { display:flex; flex-wrap:wrap; column-gap:1.25rem; margin:1rem 0; }
+nav a { padding:.55rem 0; }
+section,footer { border-top:1px solid var(--line); padding:1.5rem 0; }
+p,ol,dl { margin:.6rem 0; }
+ol { padding-left:1.6rem; }
+li+li { margin-top:.45rem; }
+li::marker { color:var(--accent); font-weight:700; }
+dd { margin:.3rem 0 1rem; }
+.note { background:var(--tint); padding:.8rem 1rem; border-left:3px solid var(--accent); }
+summary { cursor:pointer; padding:.8rem 0; }
+details+details { border-top:1px solid var(--line); }
+@media(prefers-color-scheme:dark) { :root { --line:#404854; --tint:#202932; --accent:#98caff; } }
+</style>
 </head>
-<body>
-  <h1>Table Tennis Stats サポートページ</h1>
- 
-  <h2>よくある質問 (FAQ)</h2>
-  <p><b>Q. 購入が反映されません</b><br>
-     A. アプリを再起動後、「購入を復元」を押してください。</p>
- 
-  <p><b>Q. 広告が消えません</b><br>
-     A. アプリ内課金が完了しているかをご確認ください。問題が続く場合は下記にご連絡ください。</p>
- 
-  <h2>お問い合わせ</h2>
-  <p>E-mail: <a href="mailto:13.the.shinomaru@gmail.com">13.the.shinomaru@gmail.com</a></p>
-
-
+<body id="top">
+<header>
+<strong>TTSTATS サポート</strong>
+<h1>卓球 試合記録＆分析</h1>
+<p>iPhone・iPad版 2.9以降の操作ガイド</p>
+<nav aria-label="目次"><a href="#backup">バックアップ</a><a href="#restore">復元</a><a href="#sync">iCloud同期</a><a href="#share">家族共有</a><a href="#faq">よくある質問</a><a href="#contact">お問い合わせ</a></nav>
+</header>
+<main>
+<section>
+<h2>設定を開く</h2>
+<p>試合履歴の左上にある歯車をタップします。複数の選手がいる場合は、先に試合履歴の上部で選手名をタップして対象を切り替えます。選手の追加や「自分」の名前の変更は「設定」→「選手管理」で行えます。</p>
+<p>過去の状態を残したいときは<strong>バックアップ</strong>、複数の端末で最新の記録を使いたいときは<strong>iCloud同期</strong>、別のApple Accountを使う人と一緒に記録したいときは<strong>家族共有</strong>を使います。</p>
+</section>
+<section id="backup">
+<h2>バックアップを書き出す</h2>
+<ol>
+<li>対象の選手を確認し、「設定」の「データ管理」で「バックアップを書き出す」をタップします。</li>
+<li>ファイル名に選手名や日付を付け、保存先を選んで「保存」をタップします。</li>
+<li>「ファイル」アプリで保存先にJSONファイルがあることを確認します。複数の選手を保存する場合は、選手を切り替えて繰り返します。</li>
+</ol>
+<p>選手名、試合記録、対戦相手の情報、目標、自己評価、準備メモ、入力項目、試合に関連付けた動画の情報と得失点の時刻が含まれます。<strong>動画本体は含まれません。</strong>元の動画は別途保管し、別の端末で再生するときはその端末で動画を選び直してください。</p>
+<p>ファイルには個人情報が含まれます。保存先や送信先にご注意ください。</p>
+</section>
+<section id="restore">
+<h2>バックアップから復元する</h2>
+<p>「設定」→「データ管理」→「バックアップから復元」で、TTSTATSから書き出したJSONファイルを選びます。確認画面で復元元と復元先の選手名、試合数を確認してください。</p>
+<dl>
+<dt>既存データに追加して復元</dt><dd>今ある試合を残し、同じ記録IDの試合は重複して追加しません。</dd>
+<dt>全て置き換えて復元</dt><dd>選択中の選手の試合記録、メモ、入力項目などをファイルの内容で置き換えます。先に現在の記録を書き出してください。</dd>
+</dl>
+<p class="note">同期中の選手で復元すると、変更がほかの端末や家族にも反映されることがあります。別に確認したいときは「設定」→「選手管理」→「選手を追加」で空の選手を作り、試合履歴でその選手に切り替えてから復元してください。</p>
+</section>
+<section id="sync">
+<h2>同じApple AccountでiCloud同期を使う</h2>
+<p>両方の端末で同じApple Accountにサインインし、iCloudでTTSTATSの利用を許可してください。</p>
+<h3>1台目で同期を始める</h3>
+<ol>
+<li>記録がある端末で対象の選手を選び、「設定」→「iCloud同期・家族共有」を開きます。</li>
+<li>「この選手をiCloudに登録」→「同期を開始」をタップします。</li>
+<li>「最終同期」に日時が表示されることを確認します。</li>
+</ol>
+<h3>2台目や機種変更後の端末で記録を受け取る</h3>
+<p>「設定」→「iCloud同期・家族共有」→「iCloudの選手を探す」を開き、一覧から対象の選手を選びます。試合履歴の上部で選手を確認してください。</p>
+<p class="note">2台目で「この選手をiCloudに登録」を選ぶと、同じ名前でも別の選手になります。既存の記録は自動で統合されません。</p>
+</section>
+<section id="share">
+<h2>家族と記録を共有する</h2>
+<p>招待された人は、選択した選手の記録を閲覧・追加・編集・削除できます。対戦相手の情報、準備メモ、動画のファイル名や撮影日時、得失点の時刻なども共有されます。動画本体と端末の写真ライブラリ内の識別IDは共有されません。招待前に共有する内容と相手を確認してください。</p>
+<h3>招待する人</h3>
+<ol>
+<li>共有したい選手の<a href="#sync">iCloud同期</a>を開始します。</li>
+<li>「設定」→「iCloud同期・家族共有」→「家族を招待・共有を管理」を開きます。</li>
+<li>Appleの共有画面で相手を指定し、招待リンクを送ります。</li>
+</ol>
+<h3>招待を受ける人</h3>
+<p>自分のApple AccountでiCloudにサインインし、TTSTATSをインストールした端末で届いたリンクを開きます。参加を承諾し、試合履歴の上部で共有された選手を選びます。参加済みの選手が見つからないときは「iCloudの選手を探す」で「家族」と表示された選手を確認してください。</p>
+<h3>共有を停止する</h3>
+<p>所有者が「家族を招待・共有を管理」で参加者を削除するか、共有を停止します。相手の端末に保存済みの記録や書き出したファイルは残ります。</p>
+<p class="note">「iCloud自動同期」をオフにすると、その端末での同期が一時停止します。家族との共有は続きます。</p>
+</section>
+<section id="faq">
+<h2>よくある質問</h2>
+<details><summary>別の端末で変更が反映されない</summary><p>両方の端末で編集を保存して試合履歴に戻り、通信状態と選手名を確認します。「設定」→「iCloud同期・家族共有」で「iCloud自動同期」をオンにし、変更した端末、受け取る端末の順に「今すぐ同期」をタップして「最終同期」を確認してください。</p></details>
+<details><summary>同期の競合が表示された</summary><p>同じ記録を複数の端末で別々に編集した場合などに、自動上書きを停止します。「同期の競合を確認」→「両方の記録を残す」→「両方を残す」を選ぶと、端末の内容は「端末控え」と付いた別の選手に保存され、元の選手にはiCloudの内容が反映されます。</p></details>
+<details><summary>旧Pro版を購入したのに広告が表示される</summary><p>試合履歴の左上にある情報ボタン（ⓘ）から「旧Pro版の購入を復元」をタップします。「旧Pro版購入済み・広告なし」と表示されるか確認してください。引き続き広告が表示される場合は下記までご連絡ください。</p></details>
+</section>
+</main>
+<footer id="contact">
+<h2>お問い合わせ</h2>
+<p><a href="mailto:13.the.shinomaru@gmail.com">13.the.shinomaru@gmail.com</a></p>
+<p>アプリのバージョン、端末の機種、問題が起きた操作をお知らせください。選手名やバックアップファイルは送らないでください。</p>
+<nav aria-label="関連リンク"><a href="privacy.html">プライバシーポリシー</a><a href="#top">ページ上部へ戻る</a></nav>
+</footer>
 </body>
-
 </html>
